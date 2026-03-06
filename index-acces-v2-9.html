@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Accès Tuteur Anglais IA — Valère Niyomaza</title>
+
+<!-- MailerLite Universal -->
+<script>
+(function(w,d,e,u,f,l,n){w[f]=w[f]||function(){(w[f].q=w[f].q||[])
+.push(arguments);},l=d.createElement(e),l.async=1,l.src=u,
+n=d.getElementsByTagName(e)[0],n.parentNode.insertBefore(l,n);})
+(window,document,'script','https://assets.mailerlite.com/js/universal.js','ml');
+ml('account', '2162865');
+</script>
+<!-- End MailerLite Universal -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --noir:#0a0a0a; --or:#c9a84c; --or-clair:#e8c96a; --rouge:#e74c3c; --vert:#27ae60; }
+  *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family:'DM Sans',sans-serif; background:var(--noir);
+    min-height:100vh; display:flex; align-items:flex-start; justify-content:center;
+    padding:16px 14px 40px; position:relative;
+    overflow-y:auto; -webkit-overflow-scrolling:touch;
+  }
+  body::before {
+    content:''; position:fixed; inset:0;
+    background:radial-gradient(ellipse 60% 50% at 20% 30%,rgba(201,168,76,.08) 0%,transparent 60%),
+               radial-gradient(ellipse 50% 40% at 80% 70%,rgba(201,168,76,.06) 0%,transparent 60%);
+    pointer-events:none; z-index:0;
+  }
+  .card {
+    background:rgba(255,255,255,.04); border:1px solid rgba(201,168,76,.25);
+    border-radius:20px; padding:28px 18px 24px; max-width:460px; width:100%;
+    text-align:center; position:relative; z-index:1;
+    box-shadow:0 24px 60px rgba(0,0,0,.5); margin-top:10px;
+  }
+  .card::before {
+    content:''; position:absolute; top:0; left:0; right:0; height:3px;
+    background:linear-gradient(to right,var(--or),var(--or-clair)); border-radius:20px 20px 0 0;
+  }
+  .card-icon {
+    width:62px; height:62px; background:linear-gradient(135deg,var(--or),var(--or-clair));
+    border-radius:50%; display:flex; align-items:center; justify-content:center;
+    font-size:1.7rem; margin:0 auto 14px; box-shadow:0 8px 28px rgba(201,168,76,.3);
+  }
+  .badge {
+    display:inline-block; font-size:10px; font-weight:700; letter-spacing:2px;
+    text-transform:uppercase; color:var(--or); border:1px solid rgba(201,168,76,.3);
+    padding:5px 14px; border-radius:100px; margin-bottom:12px;
+  }
+  h1 { font-family:'Playfair Display',serif; font-size:1.45rem; font-weight:900; color:#fff; line-height:1.2; margin-bottom:8px; }
+  h1 em { color:var(--or); font-style:italic; }
+  .sub { font-size:.87rem; color:rgba(255,255,255,.45); line-height:1.6; margin-bottom:18px; }
+
+  /* MOT DE PASSE — input readonly, sélectionnable au doigt */
+  .pwd-box {
+    background:rgba(201,168,76,.08); border:2px dashed rgba(201,168,76,.4);
+    border-radius:14px; padding:16px 14px; margin-bottom:16px;
+  }
+  .pwd-label { font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:rgba(255,255,255,.35); margin-bottom:8px; display:block; }
+  .pwd-input-ro {
+    width:100%; background:rgba(255,255,255,.06); border:1.5px solid rgba(201,168,76,.3);
+    border-radius:10px; padding:14px 10px; font-family:'DM Sans',sans-serif;
+    font-size:1.3rem; font-weight:800; color:var(--or-clair); letter-spacing:3px;
+    text-align:center; outline:none; margin-bottom:10px;
+    -webkit-user-select:all; user-select:all;
+  }
+  .btn-copy {
+    width:100%; display:block;
+    background:rgba(201,168,76,.15); border:1.5px solid rgba(201,168,76,.35); color:var(--or);
+    font-family:'DM Sans',sans-serif; font-weight:700; font-size:.9rem;
+    padding:13px; border-radius:10px; cursor:pointer; -webkit-appearance:none;
+    transition:background .2s;
+  }
+  .btn-copy.ok { background:rgba(39,174,96,.2); border-color:rgba(39,174,96,.4); color:#2ecc71; }
+
+  /* COMPTE A REBOURS */
+  .timer-box {
+    background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.08);
+    border-radius:12px; padding:12px 14px; margin-bottom:16px;
+  }
+  .timer-label { font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:rgba(255,255,255,.3); margin-bottom:8px; display:block; }
+  .timer-units { display:flex; justify-content:center; gap:4px; }
+  .timer-unit { text-align:center; min-width:42px; }
+  .timer-num { display:block; font-family:'Playfair Display',serif; font-size:1.35rem; font-weight:900; color:#fff; margin-bottom:2px; }
+  .timer-unit.urgent .timer-num { color:var(--rouge); }
+  .timer-txt { font-size:.6rem; color:rgba(255,255,255,.3); text-transform:uppercase; letter-spacing:1px; }
+  .timer-sep { font-size:1.1rem; color:rgba(255,255,255,.2); align-self:center; margin-bottom:14px; }
+  .timer-bar { height:4px; background:rgba(255,255,255,.08); border-radius:100px; margin-top:8px; overflow:hidden; }
+  .timer-fill { height:100%; border-radius:100px; background:linear-gradient(to right,var(--or),var(--or-clair)); transition:width 1s linear; }
+
+  /* SAISIE */
+  .sep { display:flex; align-items:center; gap:10px; margin-bottom:12px; }
+  .sep::before,.sep::after { content:''; flex:1; height:1px; background:rgba(255,255,255,.08); }
+  .sep span { font-size:.75rem; color:rgba(255,255,255,.25); white-space:nowrap; }
+  .field { position:relative; margin-bottom:12px; }
+  #pwdInput {
+    width:100%; background:rgba(255,255,255,.07); border:2px solid rgba(255,255,255,.12);
+    border-radius:12px; padding:16px 52px 16px 16px; font-family:'DM Sans',sans-serif;
+    font-size:1rem; color:#fff; outline:none; -webkit-appearance:none;
+    transition:border-color .25s;
+  }
+  #pwdInput::placeholder { color:rgba(255,255,255,.25); font-size:.88rem; }
+  #pwdInput:focus { border-color:rgba(201,168,76,.6); background:rgba(201,168,76,.05); }
+  #pwdInput.err { border-color:var(--rouge); animation:shake .4s ease; }
+  .toggle {
+    position:absolute; right:0; top:0; bottom:0; width:52px;
+    background:none; border:none; color:rgba(255,255,255,.4);
+    cursor:pointer; font-size:1.1rem; display:flex; align-items:center; justify-content:center;
+  }
+  .btn-go {
+    width:100%; background:linear-gradient(135deg,var(--or),var(--or-clair));
+    color:var(--noir); font-family:'DM Sans',sans-serif; font-weight:800;
+    font-size:1.05rem; padding:18px; border:none; border-radius:12px;
+    cursor:pointer; -webkit-appearance:none;
+    box-shadow:0 8px 25px rgba(201,168,76,.4);
+  }
+  .btn-go:active { transform:scale(.98); }
+  .err-msg {
+    display:none; background:rgba(231,76,60,.1); border:1px solid rgba(231,76,60,.3);
+    border-radius:10px; padding:12px 14px; color:#e74c3c; font-size:.84rem; margin-top:10px; text-align:left;
+  }
+  .err-msg.show { display:block; }
+
+  /* EXPIRE */
+  .expired { display:none; text-align:center; }
+  .expired.show { display:block; }
+  .expired h2 { font-family:'Playfair Display',serif; color:#fff; font-size:1.4rem; margin:14px 0 10px; }
+  .expired p { color:rgba(255,255,255,.5); font-size:.87rem; line-height:1.7; margin-bottom:18px; }
+  .offers { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:14px; }
+  .offer { border-radius:14px; padding:18px 12px; text-align:center; text-decoration:none; display:block; }
+  .offer.m { background:rgba(44,123,229,.12); border:1px solid rgba(44,123,229,.3); }
+  .offer.v { background:rgba(201,168,76,.1); border:2px solid rgba(201,168,76,.4); }
+  .offer-icon { font-size:1.6rem; margin-bottom:6px; display:block; }
+  .offer-name { font-weight:700; color:#fff; font-size:.82rem; display:block; margin-bottom:4px; }
+  .offer-price { font-family:'Playfair Display',serif; font-size:1.1rem; font-weight:900; display:block; }
+  .offer.m .offer-price { color:#5b9cf6; }
+  .offer.v .offer-price { color:var(--or); }
+  .offer-sub { font-size:.68rem; color:rgba(255,255,255,.3); margin-top:2px; display:block; }
+
+  /* SUCCES */
+  .success { display:none; flex-direction:column; align-items:center; gap:14px; text-align:center; }
+  .success.show { display:flex; }
+  .success-icon {
+    width:70px; height:70px; background:linear-gradient(135deg,var(--vert),#2ecc71);
+    border-radius:50%; display:flex; align-items:center; justify-content:center;
+    font-size:2rem; box-shadow:0 8px 28px rgba(39,174,96,.4);
+  }
+  .success h2 { font-family:'Playfair Display',serif; color:#fff; font-size:1.3rem; }
+  .success p { color:rgba(255,255,255,.55); font-size:.87rem; line-height:1.6; }
+  .btn-tuteur {
+    display:flex; align-items:center; justify-content:center; gap:8px; width:100%;
+    background:linear-gradient(135deg,var(--or),var(--or-clair)); color:var(--noir);
+    font-family:'DM Sans',sans-serif; font-weight:800; font-size:1.05rem;
+    padding:18px; border-radius:12px; text-decoration:none;
+    box-shadow:0 8px 25px rgba(201,168,76,.4);
+  }
+  .btn-tuteur:active { transform:scale(.98); }
+
+  /* FOOTER */
+  .footer { margin-top:22px; padding-top:16px; border-top:1px solid rgba(255,255,255,.07); display:flex; align-items:center; justify-content:center; gap:10px; flex-wrap:wrap; }
+  .avatar { width:32px; height:32px; border-radius:50%; background:linear-gradient(135deg,var(--or),var(--or-clair)); display:flex; align-items:center; justify-content:center; font-size:.9rem; flex-shrink:0; }
+  .author-name { font-weight:700; color:rgba(255,255,255,.75); font-size:.82rem; display:block; }
+  .author-sub { font-size:.67rem; color:rgba(255,255,255,.3); line-height:1.4; }
+
+  @keyframes shake { 0%,100%{transform:translateX(0)} 20%{transform:translateX(-6px)} 40%{transform:translateX(6px)} 60%{transform:translateX(-4px)} 80%{transform:translateX(4px)} }
+</style>
+</head>
+<body>
+<div class="card">
+
+  <!-- SECTION PRINCIPALE -->
+  <div id="mainSection">
+    <div class="card-icon">🎧</div>
+    <span class="badge" id="badge">✦ Essai gratuit — 7 jours</span>
+    <h1 id="titre">Votre accès gratuit<br><em>est activé !</em></h1>
+    <p class="sub" id="soustitre">Copiez votre mot de passe ci-dessous et collez-le pour accéder à votre tuteur.</p>
+
+    <!-- MOT DE PASSE -->
+    <div class="pwd-box" id="pwdBox">
+      <span class="pwd-label">🔑 Votre mot de passe</span>
+      <input type="text" class="pwd-input-ro" id="pwdVal" value="VALERE7JOURS" readonly onclick="this.select()" ontouchstart="this.select()">
+      <button class="btn-copy" id="btnCopy" onclick="copier()">📋 Appuyez ici pour copier automatiquement</button>
+    </div>
+
+    <!-- COMPTE À REBOURS -->
+    <div class="timer-box" id="timerBox">
+      <span class="timer-label">⏳ Temps restant sur votre accès</span>
+      <div class="timer-units">
+        <div class="timer-unit" id="u-j"><span class="timer-num" id="t-j">07</span><span class="timer-txt">Jours</span></div>
+        <span class="timer-sep">:</span>
+        <div class="timer-unit" id="u-h"><span class="timer-num" id="t-h">00</span><span class="timer-txt">Heures</span></div>
+        <span class="timer-sep">:</span>
+        <div class="timer-unit" id="u-m"><span class="timer-num" id="t-m">00</span><span class="timer-txt">Mins</span></div>
+        <span class="timer-sep">:</span>
+        <div class="timer-unit" id="u-s"><span class="timer-num" id="t-s">00</span><span class="timer-txt">Secs</span></div>
+      </div>
+      <div class="timer-bar"><div class="timer-fill" id="timerFill" style="width:100%"></div></div>
+    </div>
+
+    <!-- SAISIE MOT DE PASSE -->
+    <div class="sep"><span>Collez votre mot de passe ici</span></div>
+    <div class="field">
+      <input type="password" id="pwdInput" placeholder="Collez le mot de passe ici" onkeydown="if(event.key==='Enter')verifier()"/>
+      <button class="toggle" type="button" onclick="voir()">👁</button>
+    </div>
+    <button class="btn-go" onclick="verifier()">🚀 Accéder à mon tuteur maintenant</button>
+    <div class="err-msg" id="errMsg">❌ <strong>Mot de passe incorrect.</strong><br><span id="errDetail">Appuyez sur "Copier" ci-dessus pour copier et coller automatiquement.</span></div>
+
+    <div class="footer">
+      <div class="avatar">👨‍🏫</div>
+      <div>
+        <span class="author-name">Valère Niyomaza</span>
+        <span class="author-sub">Professeur certifié · African American Academy · Harvard Online</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- EXPIRÉ -->
+  <div id="expiredSection" class="expired">
+    <span style="font-size:3rem;">⏰</span>
+    <h2>Votre essai gratuit<br>est terminé</h2>
+    <p>Continuez votre progression avec Valère en choisissant votre formule :</p>
+    <div class="offers">
+      <a href="LIEN_FEDAPAY_MENSUEL" class="offer m" target="_blank">
+        <span class="offer-icon">📅</span>
+        <span class="offer-name">Mensuel</span>
+        <span class="offer-price">3 500 FCFA</span>
+        <span class="offer-sub">5€ / mois</span>
+      </a>
+      <a href="LIEN_FEDAPAY_VIE" class="offer v" target="_blank">
+        <span class="offer-icon">⭐</span>
+        <span class="offer-name">Accès à Vie</span>
+        <span class="offer-price">25 000 FCFA</span>
+        <span class="offer-sub">29€ — une fois</span>
+      </a>
+    </div>
+    <p style="font-size:.78rem;color:rgba(255,255,255,.2);">Accès immédiat · Orange Money · Carte Visa</p>
+    <div class="footer">
+      <div class="avatar">👨‍🏫</div>
+      <div><span class="author-name">Valère Niyomaza</span><span class="author-sub">Professeur certifié · African American Academy · Harvard Online</span></div>
+    </div>
+  </div>
+
+  <!-- SUCCÈS -->
+  <div id="successSection" class="success">
+    <div class="success-icon">✅</div>
+    <h2>Accès confirmé !</h2>
+    <p>Votre tuteur IA s'ouvre maintenant…<br>Bonne session d'apprentissage ! 🎓</p>
+    <a href="https://elevenlabs.io/app/talk-to?agent_id=agent_4601kg4k1xk8fwctg5ev6qkerxmb&branch_id=agtbrch_5701kg4k1zh8fvsrf28gkese04mb" target="_blank" class="btn-tuteur">
+      🎧 Démarrer mon tuteur anglais →
+    </a>
+    <p style="font-size:.75rem;color:rgba(255,255,255,.2);text-align:center;">Si le tuteur ne s'ouvre pas automatiquement, cliquez le bouton.</p>
+  </div>
+
+</div>
+
+<script>
+// ══════════════════════════════════
+// MOTS DE PASSE
+// ══════════════════════════════════
+var MDP = {
+  essai:   'VALERE7JOURS',
+  mensuel: 'VALERE2025VIP',
+  vie:     'VALERE2025AVIE'
+};
+
+var LIEN = 'https://elevenlabs.io/app/talk-to?agent_id=agent_4601kg4k1xk8fwctg5ev6qkerxmb&branch_id=agtbrch_5701kg4k1zh8fvsrf28gkese04mb';
+
+// ══════════════════════════════════
+// DÉTECTER TYPE DE PAGE
+// ══════════════════════════════════
+var type = 'essai';
+var urlParams = window.location.search;
+if (urlParams.indexOf('type=mensuel') > -1) type = 'mensuel';
+else if (urlParams.indexOf('type=vie') > -1) type = 'vie';
+else type = 'essai';
+
+// ══════════════════════════════════
+// CONFIGURER SELON TYPE
+// ══════════════════════════════════
+if (type === 'mensuel') {
+  document.getElementById('badge').textContent = '✦ Abonnement Mensuel actif';
+  document.getElementById('titre').innerHTML = 'Votre abonnement<br><em>est actif !</em>';
+  document.getElementById('soustitre').textContent = 'Voici votre mot de passe du mois. Il se renouvelle automatiquement.';
+  document.getElementById('pwdVal').value = MDP.mensuel;
+} else if (type === 'vie') {
+  document.getElementById('badge').textContent = '✦ Accès à vie — Permanent';
+  document.getElementById('titre').innerHTML = 'Votre accès à vie<br><em>est permanent !</em>';
+  document.getElementById('soustitre').textContent = 'Voici votre mot de passe permanent. Gardez-le précieusement.';
+  document.getElementById('pwdVal').value = MDP.vie;
+  document.getElementById('timerBox').style.display = 'none';
+} else {
+  document.getElementById('pwdVal').value = MDP.essai;
+}
+
+// ══════════════════════════════════
+// EXPIRATION 7 JOURS (ESSAI SEULEMENT)
+// Individuelle — compte depuis 1ère visite
+// ══════════════════════════════════
+var dateExp = null;
+var dureeTotal = 7 * 24 * 60 * 60 * 1000;
+
+if (type === 'essai') {
+  var debut = localStorage.getItem('valere_essai_debut');
+  if (!debut) {
+    debut = Date.now().toString();
+    localStorage.setItem('valere_essai_debut', debut);
+  }
+  dateExp = new Date(parseInt(debut) + dureeTotal);
+
+  if (new Date() > dateExp) {
+    document.getElementById('mainSection').style.display = 'none';
+    document.getElementById('expiredSection').classList.add('show');
+  }
+} else if (type === 'mensuel') {
+  var now = new Date();
+  dateExp = new Date(now.getFullYear(), now.getMonth() + 1, 1);
+  dureeTotal = 30 * 24 * 60 * 60 * 1000;
+}
+
+// ══════════════════════════════════
+// COMPTE À REBOURS
+// ══════════════════════════════════
+function updateTimer() {
+  if (!dateExp) return;
+  var diff = dateExp - new Date();
+  if (diff <= 0) {
+    document.getElementById('mainSection').style.display = 'none';
+    document.getElementById('expiredSection').classList.add('show');
+    return;
+  }
+  var j = Math.floor(diff / (1000*60*60*24));
+  var h = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
+  var m = Math.floor((diff % (1000*60*60)) / (1000*60));
+  var s = Math.floor((diff % (1000*60)) / 1000);
+
+  document.getElementById('t-j').textContent = String(j).padStart(2,'0');
+  document.getElementById('t-h').textContent = String(h).padStart(2,'0');
+  document.getElementById('t-m').textContent = String(m).padStart(2,'0');
+  document.getElementById('t-s').textContent = String(s).padStart(2,'0');
+
+  var urgent = diff < 24*60*60*1000;
+  ['u-j','u-h','u-m','u-s'].forEach(function(id){
+    document.getElementById(id).classList.toggle('urgent', urgent);
+  });
+
+  var pct = Math.min(100, (diff / dureeTotal) * 100);
+  var fill = document.getElementById('timerFill');
+  fill.style.width = pct + '%';
+  fill.style.background = pct > 30
+    ? 'linear-gradient(to right,#c9a84c,#e8c96a)'
+    : 'linear-gradient(to right,#e74c3c,#e67e22)';
+}
+
+if (dateExp) { updateTimer(); setInterval(updateTimer, 1000); }
+
+// ══════════════════════════════════
+// VÉRIFICATION MOT DE PASSE
+// ══════════════════════════════════
+var tentatives = 0;
+
+function verifier() {
+  var input = document.getElementById('pwdInput');
+  var saisi = input.value.trim().toUpperCase();
+  var errMsg = document.getElementById('errMsg');
+
+  // Bloquer si essai expiré
+  if (type === 'essai' && dateExp && new Date() > dateExp) {
+    document.getElementById('mainSection').style.display = 'none';
+    document.getElementById('expiredSection').classList.add('show');
+    return;
+  }
+
+  if (tentatives >= 5) {
+    document.getElementById('errDetail').textContent = 'Trop de tentatives. Attendez 15 minutes.';
+    errMsg.classList.add('show');
+    return;
+  }
+
+  var valides = [MDP.essai, MDP.mensuel, MDP.vie];
+  if (valides.indexOf(saisi) > -1) {
+    document.getElementById('mainSection').style.display = 'none';
+    document.getElementById('successSection').classList.add('show');
+    setTimeout(function(){ window.open(LIEN, '_blank'); }, 2000);
+  } else {
+    tentatives++;
+    input.classList.add('error');
+    errMsg.classList.add('show');
+    var r = 5 - tentatives;
+    document.getElementById('errDetail').textContent = r > 0
+      ? 'Mot de passe incorrect. ' + r + ' tentative(s) restante(s).'
+      : 'Compte temporairement bloqué.';
+    setTimeout(function(){ input.classList.remove('error'); }, 500);
+    input.value = '';
+    input.focus();
+  }
+}
+
+function copier() {
+  var val = document.getElementById('pwdVal').value;
+  var btn = document.getElementById('btnCopy');
+  document.getElementById('pwdInput').value = val;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(val).catch(function(){});
+  }
+  btn.textContent = '✅ Copié ! Cliquez maintenant sur Accéder';
+  btn.classList.add('ok');
+  setTimeout(function(){ btn.textContent = '📋 Appuyez ici pour copier automatiquement'; btn.classList.remove('ok'); }, 3500);
+}
+
+function voir() {
+  var i = document.getElementById('pwdInput');
+  i.type = i.type === 'password' ? 'text' : 'password';
+}
+</script>
+
+<!-- ════════════════════════════════════════
+     GATE MAILERLITE — capture email
+════════════════════════════════════════ -->
+<style>
+#ml-gate {
+  position:fixed; inset:0; z-index:99999;
+  background:#0a0a0a;
+  overflow-y:auto; -webkit-overflow-scrolling:touch;
+  display:flex; align-items:flex-start; justify-content:center;
+  padding:20px 16px 40px;
+  transition:opacity .35s ease;
+}
+#ml-gate.hiding { opacity:0; pointer-events:none; }
+.g-wrap { width:100%; max-width:420px; padding-top:14px; }
+.g-topbar { height:4px; background:linear-gradient(90deg,#c9a84c,#e8c96a,#c9a84c); border-radius:100px; margin-bottom:24px; }
+.g-icon { width:68px; height:68px; background:linear-gradient(135deg,#c9a84c,#e8c96a); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:1.9rem; margin:0 auto 14px; box-shadow:0 8px 28px rgba(201,168,76,.4); }
+.g-badge { display:inline-block; font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#c9a84c; border:1px solid rgba(201,168,76,.3); padding:5px 14px; border-radius:100px; margin-bottom:12px; }
+#ml-gate h2 { font-family:'Playfair Display',serif; font-size:1.6rem; font-weight:900; color:#fff; line-height:1.2; margin-bottom:8px; text-align:center; }
+#ml-gate h2 em { color:#c9a84c; font-style:italic; }
+.g-sub { font-size:.88rem; color:rgba(255,255,255,.45); line-height:1.6; margin-bottom:20px; text-align:center; }
+.g-perks { display:flex; flex-direction:column; gap:10px; margin-bottom:22px; background:rgba(255,255,255,.03); border:1px solid rgba(201,168,76,.15); border-radius:14px; padding:14px; }
+.g-perk { display:flex; align-items:center; gap:10px; font-size:.87rem; color:rgba(255,255,255,.65); }
+.g-perk-dot { width:30px; height:30px; flex-shrink:0; background:rgba(201,168,76,.12); border:1px solid rgba(201,168,76,.2); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:.95rem; }
+
+/* Form overrides dark */
+#mlb2-38078978.ml-form-embedContainer { background:transparent !important; }
+#mlb2-38078978 .ml-form-embedWrapper { background:transparent !important; border:none !important; padding:0 !important; box-shadow:none !important; width:100% !important; max-width:100% !important; }
+#mlb2-38078978 .ml-form-embedContent { display:none !important; }
+#mlb2-38078978 .ml-form-align-center { text-align:left !important; }
+#mlb2-38078978 input[type="email"],
+#mlb2-38078978 input[type="text"] {
+  background:rgba(255,255,255,.07) !important; border:2px solid rgba(255,255,255,.15) !important;
+  border-radius:12px !important; color:#fff !important; font-family:'DM Sans',sans-serif !important;
+  font-size:1rem !important; padding:16px !important; width:100% !important;
+  box-sizing:border-box !important; -webkit-appearance:none; margin-bottom:10px !important;
+}
+#mlb2-38078978 input[type="email"]:focus,
+#mlb2-38078978 input[type="text"]:focus { border-color:#c9a84c !important; outline:none !important; }
+#mlb2-38078978 input::placeholder { color:rgba(255,255,255,.3) !important; }
+#mlb2-38078978 .ml-form-checkboxRow { float:none !important; margin:0 0 14px !important; }
+#mlb2-38078978 .ml-form-checkboxRow label { display:flex !important; align-items:flex-start !important; gap:8px !important; cursor:pointer; }
+#mlb2-38078978 .ml-form-checkboxRow input[type="checkbox"] { width:20px !important; height:20px !important; flex-shrink:0 !important; margin-top:1px !important; padding:0 !important; }
+#mlb2-38078978 .ml-form-checkboxRow .label-description p { color:rgba(255,255,255,.35) !important; font-size:.78rem !important; line-height:1.4 !important; }
+#mlb2-38078978 button.primary {
+  background:linear-gradient(135deg,#c9a84c,#e8c96a) !important; border:none !important;
+  border-radius:12px !important; color:#0a0a0a !important; font-family:'DM Sans',sans-serif !important;
+  font-weight:800 !important; font-size:1.05rem !important; padding:18px !important;
+  width:100% !important; cursor:pointer !important; -webkit-appearance:none;
+  box-shadow:0 8px 28px rgba(201,168,76,.4) !important;
+}
+#mlb2-38078978 button.primary:active { transform:scale(.98) !important; }
+.g-privacy { margin-top:14px; font-size:.72rem; color:rgba(255,255,255,.2); line-height:1.5; text-align:center; }
+
+/* Ecran confirmation */
+#gate-confirm { display:none; text-align:center; padding:8px 0; }
+#gate-confirm.show { display:block; }
+#gate-confirm .gc-icon { font-size:3.5rem; margin-bottom:12px; }
+#gate-confirm h3 { font-family:'Playfair Display',serif; color:#fff; font-size:1.4rem; margin-bottom:8px; }
+#gate-confirm p { color:rgba(255,255,255,.5); font-size:.88rem; margin-bottom:20px; line-height:1.6; }
+#btn-voir-page {
+  display:flex; align-items:center; justify-content:center; gap:10px; width:100%;
+  background:linear-gradient(135deg,#c9a84c,#e8c96a); color:#0a0a0a;
+  border:none; border-radius:14px; font-family:'DM Sans',sans-serif;
+  font-weight:800; font-size:1.1rem; padding:20px;
+  cursor:pointer; -webkit-appearance:none;
+  box-shadow:0 10px 32px rgba(201,168,76,.5);
+}
+#btn-voir-page:active { transform:scale(.97); }
+body.gate-open { overflow:hidden; }
+</style>
+
+<div id="ml-gate">
+  <div class="g-wrap">
+    <div class="g-topbar"></div>
+    <div style="text-align:center">
+      <div class="g-icon">🎧</div>
+      <span class="g-badge">✦ Essai gratuit — 7 jours</span>
+      <h2>Accédez à votre<br><em>tuteur anglais IA</em></h2>
+      <p class="g-sub">Entrez votre e-mail et démarrez<br>votre accès gratuit en 30 secondes.</p>
+    </div>
+    <div class="g-perks">
+      <div class="g-perk"><span class="g-perk-dot">🎧</span><span>Tuteur IA disponible 24h/24, 7j/7</span></div>
+      <div class="g-perk"><span class="g-perk-dot">🇺🇸</span><span>Accent américain authentique</span></div>
+      <div class="g-perk"><span class="g-perk-dot">🔑</span><span>Mot de passe affiché immédiatement</span></div>
+    </div>
+
+    <div id="mlb2-38078978" class="ml-form-embedContainer ml-subscribe-form ml-subscribe-form-38078978">
+      <div class="ml-form-align-center">
+        <div class="ml-form-embedWrapper embedForm">
+          <div class="ml-form-embedBody ml-form-embedBodyDefault row-form">
+            <form class="ml-block-form" action="https://assets.mailerlite.com/jsonp/2162865/forms/181183474786371145/subscribe" data-code="" method="post" target="_blank">
+              <div class="ml-form-formContent">
+                <div class="ml-form-fieldRow">
+                  <div class="ml-field-group ml-field-email ml-validate-email ml-validate-required">
+                    <input aria-label="email" aria-required="true" type="email" class="form-control" name="fields[email]" placeholder="📧  Votre adresse e-mail" autocomplete="email">
+                  </div>
+                </div>
+                <div class="ml-form-fieldRow ml-last-item">
+                  <div class="ml-field-group ml-field-name">
+                    <input aria-label="name" type="text" class="form-control" name="fields[name]" placeholder="👤  Votre prénom" autocomplete="given-name">
+                  </div>
+                </div>
+              </div>
+              <div class="ml-form-checkboxRow ml-validate-required">
+                <label class="checkbox" style="display:flex;align-items:flex-start;gap:8px;cursor:pointer">
+                  <input type="checkbox" style="margin-top:2px;flex-shrink:0;width:20px;height:20px">
+                  <div class="label-description"><p>J&#39;accepte de recevoir des conseils gratuits. Désabonnement en 1 clic.</p></div>
+                </label>
+              </div>
+              <input type="hidden" name="ml-submit" value="1">
+              <div class="ml-form-embedSubmit">
+                <button type="submit" class="primary">🚀 Accéder maintenant — C&#39;est gratuit</button>
+                <button disabled="disabled" style="display:none;" type="button" class="loading">
+                  <div class="ml-form-embedSubmitLoad"></div>
+                  <span class="sr-only">Chargement…</span>
+                </button>
+              </div>
+              <input type="hidden" name="anticsrf" value="true">
+            </form>
+          </div>
+          <div class="ml-form-successBody row-success" style="display:none;">
+            <div class="ml-form-successContent">
+              <h4 style="color:#fff;font-family:Playfair Display,serif;">✅ Inscription confirmée !</h4>
+              <p style="color:rgba(255,255,255,.5)">Appuyez ci-dessous pour voir votre mot de passe.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Confirmation après soumission -->
+    <div id="gate-confirm">
+      <div class="gc-icon">✅</div>
+      <h3>Inscription confirmée !</h3>
+      <p>Votre accès de 7 jours est activé.<br>Appuyez pour voir votre mot de passe.</p>
+      <button id="btn-voir-page" onclick="unlockGate()">🔑 Voir mon mot de passe →</button>
+    </div>
+
+    <p class="g-privacy">🔒 Aucun spam — désabonnement en 1 clic</p>
+  </div>
+</div>
+
+<script>
+function ml_webform_success_38078978() {
+  try { var $=ml_jQuery||jQuery; $('.ml-subscribe-form-38078978 .row-success').show(); $('.ml-subscribe-form-38078978 .row-form').hide(); } catch(e) {}
+}
+</script>
+<script src="https://groot.mailerlite.com/js/w/webforms.min.js?v95037e5bac78f29ed026832ca21a7c7b" type="text/javascript"></script>
+<script>fetch("https://assets.mailerlite.com/jsonp/2162865/forms/181183474786371145/takel")</script>
+
+<script>
+var GATE_KEY = 'valere_ml_gate_ok';
+var gateUnlocked = false;
+
+// ?reset dans l'URL = effacer le flag pour retester
+if (window.location.search.indexOf('reset') > -1) {
+  localStorage.removeItem(GATE_KEY);
+}
+
+function unlockGate() {
+  if (gateUnlocked) return;
+  gateUnlocked = true;
+  localStorage.setItem(GATE_KEY, '1');
+  var g = document.getElementById('ml-gate');
+  g.classList.add('hiding');
+  document.body.classList.remove('gate-open');
+  setTimeout(function(){ g.style.display='none'; window.scrollTo(0,0); }, 370);
+}
+
+function showConfirm() {
+  document.querySelector('.ml-subscribe-form-38078978') && (document.querySelector('.ml-subscribe-form-38078978').style.display='none');
+  document.querySelector('.g-perks') && (document.querySelector('.g-perks').style.display='none');
+  document.querySelector('.g-sub') && (document.querySelector('.g-sub').style.display='none');
+  document.querySelector('.g-badge') && (document.querySelector('.g-badge').style.display='none');
+  document.querySelector('#ml-gate h2') && (document.querySelector('#ml-gate h2').style.display='none');
+  document.querySelector('.g-privacy') && (document.querySelector('.g-privacy').style.display='none');
+  document.getElementById('gate-confirm').classList.add('show');
+  gateUnlocked = true;
+  localStorage.setItem(GATE_KEY, '1');
+}
+
+if (localStorage.getItem(GATE_KEY) === '1') {
+  document.getElementById('ml-gate').style.display = 'none';
+} else {
+  document.body.classList.add('gate-open');
+  document.addEventListener('click', function(e) {
+    var btn = e.target.closest('#mlb2-38078978 button.primary');
+    if (!btn) return;
+    var form = btn.closest('form');
+    if (!form) return;
+    var email = form.querySelector('input[type="email"]');
+    if (!email || !email.value.includes('@')) return;
+    var cb = form.querySelector('input[type="checkbox"]');
+    if (cb && !cb.checked) return;
+    setTimeout(showConfirm, 400);
+  }, true);
+  var obs = new MutationObserver(function() {
+    var sb = document.querySelector('.ml-subscribe-form-38078978 .row-success');
+    if (sb && sb.offsetParent !== null) { obs.disconnect(); showConfirm(); }
+  });
+  obs.observe(document.body, { childList:true, subtree:true, attributes:true, attributeFilter:['style','class'] });
+}
+</script>
+</body>
+</html>
